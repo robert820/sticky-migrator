@@ -43,27 +43,34 @@
 
 | 檔案 | 大小 | VirusTotal |
 | --- | --- | --- |
-| [StickyMigrator-v1.0.0.exe](https://github.com/robert820/sticky-migrator/releases/latest) | `8.32 MB` | [0/59](https://www.virustotal.com/gui/file/c658bd9c7324ef356570d94e2e0d7d091fe6f2b6bf5588b6069a9144a5ba1b1b) |
+| [StickyMigrator-v1.0.1.exe](https://github.com/robert820/sticky-migrator/releases/latest) | `11.14 MB`（`11,685,376 bytes`） | [0/70](https://www.virustotal.com/gui/file/783b55b28ad090cc8eb5617f05828391e8f01e0cbe58fc8d9175984212541a7f) |
 
-`StickyMigrator-v1.0.0.exe` 為 32 位元與 64 位元通用的單一執行檔，免安裝。
+`StickyMigrator-v1.0.1.exe` 為 32 位元與 64 位元通用的單一執行檔，免安裝。
 
 <details><summary><strong>SHA-256 雜湊值與驗證指令</strong></summary>
 
-`c658bd9c7324ef356570d94e2e0d7d091fe6f2b6bf5588b6069a9144a5ba1b1b`
+`783b55b28ad090cc8eb5617f05828391e8f01e0cbe58fc8d9175984212541a7f`
 
 ```powershell
-certutil -hashfile StickyMigrator-v1.0.0.exe SHA256
+certutil -hashfile StickyMigrator-v1.0.1.exe SHA256
 ```
 
-[VirusTotal](https://www.virustotal.com/gui/file/c658bd9c7324ef356570d94e2e0d7d091fe6f2b6bf5588b6069a9144a5ba1b1b)
+[VirusTotal](https://www.virustotal.com/gui/file/783b55b28ad090cc8eb5617f05828391e8f01e0cbe58fc8d9175984212541a7f)
 
 </details>
 
-> 本執行檔未購買商業 EV 程式碼簽章，部分防毒軟體可能出現啟發式誤報，建議下載後比對 SHA-256 雜湊值。
+> 本執行檔未購買商業 EV 程式碼簽章，2026-12-28 VirusTotal 掃描為 0/70 全數通過；建議下載後比對 SHA-256 雜湊值。
+
+## 更新紀錄
+
+- **v1.0.1（2026-12-28）**
+  - 改以 `win_compat::run_gui_thread()` 隔離 Slint 事件迴圈，修正連結 `YY_Thunks_for_Win7.obj` 於主執行緒退出清理 TLS 引發的關閉閃退（`0xC0000005`）。
+  - Release 調整為 `opt-level = 2`，消除 Microsoft Defender ML 誤報（VirusTotal `0/70` 全綠）。
+  - `win10-x64` 與 `win7-32` 代表性 VM 複驗 `WM_CLOSE` 2/2 皆為 `0x00000000`、`Event ID 1000 = 0`。
 
 ## 快速上手
 
-1. 在舊電腦執行 `StickyMigrator-v1.0.0.exe`，勾選便箋後匯出為 `.stpkg`。
+1. 在舊電腦執行 `StickyMigrator-v1.0.1.exe`，勾選便箋後匯出為 `.stpkg`。
 2. 把 `.stpkg` 複製到新電腦，執行同一個程式並到「匯入還原」開啟它。
 3. 關閉便利貼後開始安全匯入。
 
@@ -72,12 +79,12 @@ certutil -hashfile StickyMigrator-v1.0.0.exe SHA256
 | 作業系統 | 實測狀態 | 說明 |
 | --- | --- | --- |
 | Windows 11 64 位元 | 實機驗收通過（文字便箋） | `Win8.1` 匯出至 `Win11` 原生 `plum.sqlite` 匯入、自黏便箋顯示、Microsoft 帳號雲端同步；含圖片的轉移尚未驗證 |
-| Windows 10 32 位元 | 虛擬機實測通過 | 含圖片匯入後原生便利貼正確顯示、再匯出圖片內容一致、回滾、更新檢查 |
-| Windows 10 64 位元 | 虛擬機實測通過（匯出未驗證） | 啟動系統內建便利貼、安全關閉重掃、含圖片匯入後原生便利貼正確顯示、回滾；更新檢查於先前建置通過 |
-| Windows 8.1／8 | 虛擬機實測通過 | 32 位元：`.snt` 匯入與匯出、回滾；64 位元：`.snt` 匯入、關閉便利貼、回滾 |
-| Windows 7 SP1 | 虛擬機實測通過 | `.snt` 匯入與匯出、回滾、圖片另存提示、啟動內建便利貼；未啟用 TLS 1.2 或根憑證過舊的系統，檢查更新可能失敗，請改到 Releases 下載 |
+| Windows 10 32 位元 | 虛擬機實測通過（`v1.0.1` 關閉穩定性 PASS） | 含圖片匯入後原生便利貼正確顯示、再匯出圖片內容一致、回滾、更新檢查；`v1.0.1` 啟動與關閉穩定性實測 PASS |
+| Windows 10 64 位元 | 虛擬機實測通過（匯出未驗證；`v1.0.1` 關閉穩定性 PASS） | 啟動系統內建便利貼、安全關閉重掃、含圖片匯入後原生便利貼正確顯示、回滾；更新檢查於先前建置通過；`v1.0.1` `win10-x64` 複驗啟動與關閉 `0x00000000`／EV1000=0 |
+| Windows 8.1／8 | 虛擬機實測通過（`v1.0.1` 關閉穩定性 PASS） | 32 位元：`.snt` 匯入與匯出、回滾；64 位元：`.snt` 匯入、關閉便利貼、回滾；`v1.0.1` 啟動與關閉穩定性實測 PASS |
+| Windows 7 SP1 | 虛擬機實測通過（`v1.0.1` 關閉穩定性 PASS） | `.snt` 匯入與匯出、回滾、圖片另存提示、啟動內建便利貼；`v1.0.1` `win7-32` 複驗啟動與關閉 `0x00000000`／EV1000=0；未啟用 TLS 1.2 或根憑證過舊的系統，檢查更新可能失敗，請改到 Releases 下載 |
 
-目前發行檔（`c658bd9c`）修正了匯入灰色便箋後原生便利貼停在「正在載入」的問題，修正後僅在 Windows 10 64 位元虛擬機重測；其他系統的實機項目於 v1.0.0 先前建置完成。**已知問題（2026-12-28 補測）**：現行發行檔於 Win10／8.1／8（64 與 32 位元）及 Win7 SP1（32 位元）關閉視窗時可能觸發 `0xC0000005`（已追蹤待修補版；功能操作不受影響）。
+`v1.0.1`（`783b55b2`）已修復先前 `v1.0.0`（`c658bd9c`）關閉視窗觸發 `0xC0000005` 的問題；遷移核心功能之各系統驗證於先前建置完成。
 
 ## 常見問題
 

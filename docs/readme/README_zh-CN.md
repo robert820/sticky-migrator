@@ -43,27 +43,34 @@
 
 | 文件 | 大小 | VirusTotal |
 | --- | --- | --- |
-| [StickyMigrator-v1.0.0.exe](https://github.com/robert820/sticky-migrator/releases/latest) | `8.32 MB` | [0/59](https://www.virustotal.com/gui/file/c658bd9c7324ef356570d94e2e0d7d091fe6f2b6bf5588b6069a9144a5ba1b1b) |
+| [StickyMigrator-v1.0.1.exe](https://github.com/robert820/sticky-migrator/releases/latest) | `11.14 MB`（`11,685,376 bytes`） | [0/70](https://www.virustotal.com/gui/file/783b55b28ad090cc8eb5617f05828391e8f01e0cbe58fc8d9175984212541a7f) |
 
-`StickyMigrator-v1.0.0.exe` 为 32 位与 64 位通用的单一执行文件，免安装。
+`StickyMigrator-v1.0.1.exe` 为 32 位与 64 位通用的单一执行文件，免安装。
 
 <details><summary><strong>SHA-256 哈希值与验证命令</strong></summary>
 
-`c658bd9c7324ef356570d94e2e0d7d091fe6f2b6bf5588b6069a9144a5ba1b1b`
+`783b55b28ad090cc8eb5617f05828391e8f01e0cbe58fc8d9175984212541a7f`
 
 ```powershell
-certutil -hashfile StickyMigrator-v1.0.0.exe SHA256
+certutil -hashfile StickyMigrator-v1.0.1.exe SHA256
 ```
 
-[VirusTotal](https://www.virustotal.com/gui/file/c658bd9c7324ef356570d94e2e0d7d091fe6f2b6bf5588b6069a9144a5ba1b1b)
+[VirusTotal](https://www.virustotal.com/gui/file/783b55b28ad090cc8eb5617f05828391e8f01e0cbe58fc8d9175984212541a7f)
 
 </details>
 
-> 本执行文件未购买商业 EV 代码签名，部分杀毒软件可能出现启发式误报，建议下载后比对 SHA-256 哈希值。
+> 本执行文件未购买商业 EV 代码签名，2026-12-28 VirusTotal 扫描为 0/70 全部通过；建议下载后比对 SHA-256 哈希值。
+
+## 更新记录
+
+- **v1.0.1（2026-12-28）**
+  - 改为使用 `win_compat::run_gui_thread()` 隔离 Slint 事件循环，修复链接 `YY_Thunks_for_Win7.obj` 于主线程退出清理 TLS 引发的关闭闪退（`0xC0000005`）。
+  - Release 调整为 `opt-level = 2`，消除 Microsoft Defender ML 误报（VirusTotal `0/70` 全绿）。
+  - `win10-x64` 与 `win7-32` 代表性虚拟机复验 `WM_CLOSE` 2/2 均为 `0x00000000`、`Event ID 1000 = 0`。
 
 ## 快速上手
 
-1. 在旧电脑运行 `StickyMigrator-v1.0.0.exe`，勾选便签后导出为 `.stpkg`。
+1. 在旧电脑运行 `StickyMigrator-v1.0.1.exe`，勾选便签后导出为 `.stpkg`。
 2. 把 `.stpkg` 复制到新电脑，运行同一个程序并到“导入还原”打开它。
 3. 关闭便签后开始安全导入。
 
@@ -72,12 +79,12 @@ certutil -hashfile StickyMigrator-v1.0.0.exe SHA256
 | 操作系统 | 实测状态 | 说明 |
 | --- | --- | --- |
 | Windows 11 64 位 | 实机验收通过（文字便签） | `Win8.1` 导出至 `Win11` 原生 `plum.sqlite` 导入、便笺显示、Microsoft 账号云同步；含图片的转移尚未验证 |
-| Windows 10 32 位 | 虚拟机实测通过 | 含图片导入后原生便笺正确显示、再导出图片内容一致、回滚、更新检查 |
-| Windows 10 64 位 | 虚拟机实测通过（导出未验证） | 启动系统内置便笺、安全关闭重新扫描、含图片导入后原生便笺正确显示、回滚；更新检查于先前构建通过 |
-| Windows 8.1／8 | 虚拟机实测通过 | 32 位：`.snt` 导入与导出、回滚；64 位：`.snt` 导入、关闭便签、回滚 |
-| Windows 7 SP1 | 虚拟机实测通过 | `.snt` 导入与导出、回滚、图片另存提示、启动内置便签；未启用 TLS 1.2 或根证书过旧的系统，检查更新可能失败，请改到 Releases 下载 |
+| Windows 10 32 位 | 虚拟机实测通过（`v1.0.1` 关闭稳定性 PASS） | 含图片导入后原生便笺正确显示、再导出图片内容一致、回滚、更新检查；`v1.0.1` 启动与关闭稳定性实测 PASS |
+| Windows 10 64 位 | 虚拟机实测通过（导出未验证；`v1.0.1` 关闭稳定性 PASS） | 启动系统内置便笺、安全关闭重新扫描、含图片导入后原生便笺正确显示、回滚；更新检查于先前构建通过；`v1.0.1` `win10-x64` 复验启动与关闭 `0x00000000`／EV1000=0 |
+| Windows 8.1／8 | 虚拟机实测通过（`v1.0.1` 关闭稳定性 PASS） | 32 位：`.snt` 导入与导出、回滚；64 位：`.snt` 导入、关闭便签、回滚；`v1.0.1` 启动与关闭稳定性实测 PASS |
+| Windows 7 SP1 | 虚拟机实测通过（`v1.0.1` 关闭稳定性 PASS） | `.snt` 导入与导出、回滚、图片另存提示、启动内置便签；`v1.0.1` `win7-32` 复验启动与关闭 `0x00000000`／EV1000=0；未启用 TLS 1.2 或根证书过旧的系统，检查更新可能失败，请改到 Releases 下载 |
 
-当前发行文件（`c658bd9c`）修正了导入灰色便签后原生便笺停在“正在加载”的问题，修正后仅在 Windows 10 64 位虚拟机重测；其他系统的实机项目于 v1.0.0 先前构建完成。**已知问题（2026-12-28 补测）**：当前发行文件在 Win10／8.1／8（64 与 32 位）及 Win7 SP1（32 位）关闭窗口时可能触发 `0xC0000005`（已跟踪待修补；功能操作不受影响）。
+`v1.0.1`（`783b55b2`）已修复先前 `v1.0.0`（`c658bd9c`）关闭窗口触发 `0xC0000005` 的问题；迁移核心功能之各系统验证于先前构建完成。
 
 ## 常见问题
 

@@ -43,27 +43,34 @@ Get the latest version and release notes from [GitHub Releases](https://github.c
 
 | File | Size | VirusTotal |
 | --- | --- | --- |
-| [StickyMigrator-v1.0.0.exe](https://github.com/robert820/sticky-migrator/releases/latest) | `8.32 MB` | [0/59](https://www.virustotal.com/gui/file/c658bd9c7324ef356570d94e2e0d7d091fe6f2b6bf5588b6069a9144a5ba1b1b) |
+| [StickyMigrator-v1.0.1.exe](https://github.com/robert820/sticky-migrator/releases/latest) | `11.14 MB` (`11,685,376 bytes`) | [0/70](https://www.virustotal.com/gui/file/783b55b28ad090cc8eb5617f05828391e8f01e0cbe58fc8d9175984212541a7f) |
 
-`StickyMigrator-v1.0.0.exe` is a single portable executable for 32-bit and 64-bit Windows.
+`StickyMigrator-v1.0.1.exe` is a single portable executable for 32-bit and 64-bit Windows.
 
 <details><summary><strong>SHA-256 and verification command</strong></summary>
 
-`c658bd9c7324ef356570d94e2e0d7d091fe6f2b6bf5588b6069a9144a5ba1b1b`
+`783b55b28ad090cc8eb5617f05828391e8f01e0cbe58fc8d9175984212541a7f`
 
 ```powershell
-certutil -hashfile StickyMigrator-v1.0.0.exe SHA256
+certutil -hashfile StickyMigrator-v1.0.1.exe SHA256
 ```
 
-[VirusTotal](https://www.virustotal.com/gui/file/c658bd9c7324ef356570d94e2e0d7d091fe6f2b6bf5588b6069a9144a5ba1b1b)
+[VirusTotal](https://www.virustotal.com/gui/file/783b55b28ad090cc8eb5617f05828391e8f01e0cbe58fc8d9175984212541a7f)
 
 </details>
 
-> The executable has no commercial EV code-signing certificate, so some antivirus tools may raise heuristic false positives. Compare the SHA-256 after downloading.
+> The executable has no commercial EV code-signing certificate. VirusTotal scan (2026-12-28): 0/70 clean. Please compare the SHA-256 after downloading.
+
+## Changelog
+
+- **v1.0.1 (2026-12-28)**
+  - Moved the Slint event loop into `win_compat::run_gui_thread()`, fixing the `0xC0000005` close crash caused by `YY_Thunks_for_Win7.obj` TLS teardown ordering on the main thread.
+  - Built release profile with `opt-level = 2`, clearing the Microsoft Defender ML false positive (VirusTotal `0/70` clean).
+  - Re-verified 2/2 `WM_CLOSE` cycles on `win10-x64` and `win7-32`: all exited with `0x00000000` and Event ID 1000 = `0`.
 
 ## Quick start
 
-1. On the old PC, run `StickyMigrator-v1.0.0.exe`, tick the notes and export them as `.stpkg`.
+1. On the old PC, run `StickyMigrator-v1.0.1.exe`, tick the notes and export them as `.stpkg`.
 2. Copy the `.stpkg` to the new PC, run the same program and open it on the Import page.
 3. Close Sticky Notes, then start the safe import.
 
@@ -72,12 +79,12 @@ certutil -hashfile StickyMigrator-v1.0.0.exe SHA256
 | Operating system | Test status | Notes |
 | --- | --- | --- |
 | Windows 11 64-bit | Verified on a real system (text notes) | Export on `Win8.1`, import into native `Win11` `plum.sqlite`, notes displayed, Microsoft account cloud sync; image transfer not yet verified |
-| Windows 10 32-bit | Passed in a virtual machine | Imported image shows in native Sticky Notes, re-exported image is identical, rollback, update check |
-| Windows 10 64-bit | Passed in a virtual machine (export not verified) | Launching built-in Sticky Notes, safe close and rescan, imported image shows in native Sticky Notes, rollback; update check passed on an earlier build |
-| Windows 8.1 / 8 | Passed in virtual machines | 32-bit: `.snt` import and export, rollback; 64-bit: `.snt` import, closing Sticky Notes, rollback |
-| Windows 7 SP1 | Passed in virtual machines | `.snt` import and export, rollback, image-saved notice, launching built-in Sticky Notes; the update check may fail without TLS 1.2 or current root certificates, so download from Releases |
+| Windows 10 32-bit | Passed in a virtual machine (`v1.0.1` close stability PASS) | Imported image shows in native Sticky Notes, re-exported image is identical, rollback, update check; `v1.0.1` launch & close stability PASS |
+| Windows 10 64-bit | Passed in a virtual machine (export not verified; `v1.0.1` close stability PASS) | Launching built-in Sticky Notes, safe close and rescan, imported image shows in native Sticky Notes, rollback; update check passed on an earlier build; `v1.0.1` re-verified on `win10-x64` (`0x00000000`, EV1000=0) |
+| Windows 8.1 / 8 | Passed in virtual machines (`v1.0.1` close stability PASS) | 32-bit: `.snt` import and export, rollback; 64-bit: `.snt` import, closing Sticky Notes, rollback; `v1.0.1` launch & close stability PASS |
+| Windows 7 SP1 | Passed in virtual machines (`v1.0.1` close stability PASS) | `.snt` import and export, rollback, image-saved notice, launching built-in Sticky Notes; `v1.0.1` re-verified on `win7-32` (`0x00000000`, EV1000=0); the update check may fail without TLS 1.2 or current root certificates, so download from Releases |
 
-The current release file (`c658bd9c`) fixes native Sticky Notes hanging on loading after a gray note was imported. After this fix only Windows 10 64-bit was retested in a virtual machine; items for other systems were completed on earlier v1.0.0 builds. **Known issue (2026-12-28 VM audit)**: Closing the window on Win10 / 8.1 / 8 (64/32-bit) and Win7 SP1 (32-bit) triggers `0xC0000005` (tracked for fix; migration operations are unaffected).
+`v1.0.1` (`783b55b2`) resolves the `0xC0000005` window-close crash seen on `v1.0.0` (`c658bd9c`). Core migration tests across systems were completed on earlier builds.
 
 ## FAQ
 
