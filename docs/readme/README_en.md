@@ -77,7 +77,7 @@ certutil -hashfile StickyMigrator-v1.0.0.exe SHA256
 | Windows 8.1 / 8 | Passed in virtual machines | 32-bit: `.snt` import and export, rollback; 64-bit: `.snt` import, closing Sticky Notes, rollback |
 | Windows 7 SP1 | Passed in virtual machines | `.snt` import and export, rollback, image-saved notice, launching built-in Sticky Notes; the update check may fail without TLS 1.2 or current root certificates, so download from Releases |
 
-The current release file fixes native Sticky Notes hanging on loading after a gray note was imported. After this fix only Windows 10 64-bit was retested in a virtual machine; items for other systems were completed on earlier v1.0.0 builds.
+The current release file (`c658bd9c`) fixes native Sticky Notes hanging on loading after a gray note was imported. After this fix only Windows 10 64-bit was retested in a virtual machine; items for other systems were completed on earlier v1.0.0 builds. **Known issue (2026-12-28 VM audit)**: Closing the window on Win10 / 8.1 / 8 (64/32-bit) and Win7 SP1 (32-bit) triggers `0xC0000005` (tracked for fix; migration operations are unaffected).
 
 ## FAQ
 
